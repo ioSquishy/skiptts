@@ -7,3 +7,6 @@ MODEL_CHECKPOINT = [
 OUTPUT_DIR_PREFIX = "scibert-160k"
 TRAINING_BATCH_SIZE = 32
 TRAIN_ROWS = [160_000, 1_024_000][0] # should be a multiple of TRAINING_BATCH_SIZE
+
+TEST_ROWS = 20_000
+TEST_MODEL_PATH = "./models/ettin-32m-1m-citations"

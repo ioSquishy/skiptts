@@ -2,6 +2,7 @@
 import os
 from .selection import create_hf_dataset, DATASET_NAME
 from .training import train
+from .test import test_model
 
 from datasets import DatasetDict, load_dataset
 
@@ -27,4 +28,4 @@ else:
     
 def main() -> None:
     print("Dataset Loaded")
-    train(dataset=dataset)
+    test_model(dataset=dataset)
