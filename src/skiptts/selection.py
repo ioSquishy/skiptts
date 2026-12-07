@@ -7,6 +7,7 @@ import os
 from multiprocessing import Pool
 import random
 from datasets import Dataset, DatasetDict
+from .download_s2orc import DOWNLOAD_DIR
 
 buffer_size = 2 * 1024 * 1024
 
@@ -101,7 +102,7 @@ def flatten_paragraphs(paper):
 
 def create_hf_dataset(shard_paths=[]):
     if len(shard_paths) == 0:
-        shard_paths = glob.glob("s2orc_shards-2026-10-27/*.gz")
+        shard_paths = glob.glob(f"{DOWNLOAD_DIR}/*.gz")
 
     full_dataset = Dataset.from_generator(
         process_shards_generator,
