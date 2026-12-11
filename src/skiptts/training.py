@@ -8,12 +8,6 @@ from .config import *
 id2label = {1: "CITATION", 0: "BODY"}
 label2id = {"CITATION": 1, "BODY": 0}
 
-model = AutoModelForTokenClassification.from_pretrained(
-    MODEL_CHECKPOINT,
-    id2label=id2label,
-    label2id=label2id,
-)
-
 training_args = TrainingArguments(
     output_dir= f"./checkpoints/{OUTPUT_DIR_PREFIX}-citations",
 
@@ -43,7 +37,15 @@ training_args = TrainingArguments(
     report_to="none",
 )
 
+def get_model():
+    return AutoModelForTokenClassification.from_pretrained(
+        MODEL_CHECKPOINT,
+        id2label=id2label,
+        label2id=label2id,
+)
+
 def train(dataset):
+    model = get_model()
     train_subset = dataset["train"].shuffle(seed=42).select(range(TRAIN_ROWS))
     val_subset   = dataset["validation"].shuffle(seed=42).select(range(10_000))
 
@@ -51,16 +53,16 @@ def train(dataset):
         tokenize_and_align_labels,
         batched=True,
         num_proc=8,
-        load_from_cache_file=False,
-        remove_columns=["text", "is_citation"]
+        remove_columns=["text", "is_citation"],
+        fn_kwargs={"use_tokenizer": tokenizer}
     )
 
     tokenized_val = val_subset.map(
         tokenize_and_align_labels,
         batched=True,
         num_proc=8,
-        load_from_cache_file=False,
-        remove_columns=["text", "is_citation"]
+        remove_columns=["text", "is_citation"],
+        fn_kwargs={"use_tokenizer": tokenizer}
     )
 
     trainer = Trainer(

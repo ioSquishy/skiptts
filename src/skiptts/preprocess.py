@@ -4,8 +4,8 @@ from .config import MODEL_CHECKPOINT
 tokenizer = AutoTokenizer.from_pretrained(MODEL_CHECKPOINT)
 data_collator = DataCollatorForTokenClassification(tokenizer=tokenizer)
 
-def tokenize_and_align_labels(examples):
-    tokenized_inputs = tokenizer(
+def tokenize_and_align_labels(examples, use_tokenizer=tokenizer):
+    tokenized_inputs = use_tokenizer(
         examples["text"],
         truncation=True,
         max_length=512, # truncate examples over 512 tokens (rare with paragraph splitting)

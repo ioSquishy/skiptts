@@ -1,7 +1,9 @@
 from .config import TEST_MODEL_PATH, TEST_ROWS
-from .preprocess import tokenize_and_align_labels, tokenizer, data_collator
+from .preprocess import tokenize_and_align_labels
 from .training import compute_metrics
-from transformers import TrainingArguments, AutoModelForTokenClassification, Trainer
+from transformers import TrainingArguments, AutoModelForTokenClassification, AutoTokenizer, Trainer, DataCollatorForTokenClassification
+import torch
+import json
 
 test_trainer_args = TrainingArguments(
     output_dir="./tmp_eval",
@@ -11,25 +13,35 @@ test_trainer_args = TrainingArguments(
     report_to="none"
 )
 
-def test_model(dataset):
+@torch.inference_mode()
+def test_model(dataset, model_paths: list[str]):
     test_subset = dataset["test"].shuffle(seed=42).select(range(TEST_ROWS))
+    results = {}
 
-    tokenized_test_data = test_subset.map(
-        tokenize_and_align_labels,
-        batched=True,
-        load_from_cache_file=False,
-        remove_columns=["text", "is_citation"]
-    )
+    for model_path in model_paths:
+        print(f"Testing {model_path}")
+        tokenizer = AutoTokenizer.from_pretrained(model_path)
+        data_collator = DataCollatorForTokenClassification(tokenizer=tokenizer)
 
-    model = AutoModelForTokenClassification.from_pretrained(TEST_MODEL_PATH)
+        tokenized_test_data = test_subset.map(
+            tokenize_and_align_labels,
+            batched=True,
+            load_from_cache_file=False,
+            remove_columns=["text", "is_citation"],
+            fn_kwargs={"use_tokenizer": tokenizer}
+        )
 
-    trainer = Trainer(
-        model=model,
-        args=test_trainer_args,
-        processing_class=tokenizer,
-        data_collator=data_collator,
-        compute_metrics=compute_metrics
-    )
+        model = AutoModelForTokenClassification.from_pretrained(model_path)
 
-    results = trainer.evaluate(eval_dataset=tokenized_test_data, metric_key_prefix="test")
-    print(results)
+        trainer = Trainer(
+            model=model,
+            args=test_trainer_args,
+            processing_class=tokenizer,
+            data_collator=data_collator,
+            compute_metrics=compute_metrics
+        )
+
+        results[model_path] = trainer.evaluate(eval_dataset=tokenized_test_data, metric_key_prefix="test")
+
+    for model, result in results.items():
+        print(f"{model}: {json.dumps(result, indent=2)}")
