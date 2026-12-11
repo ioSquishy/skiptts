@@ -1,4 +1,5 @@
 LOAD_DATASET_LOCALLY = True
+BF_16_ENABLED = True
 
 MODEL_CHECKPOINT = [
     "jhu-clsp/ettin-encoder-32m",
@@ -11,4 +12,3 @@ TRAINING_BATCH_SIZE = 32
 TRAIN_ROWS = [160_000, 1_024_000][0] # should be a multiple of TRAINING_BATCH_SIZE
 
 TEST_ROWS = 10_000
-TEST_MODEL_PATH = "./models/ettin-32m-1m-citations"

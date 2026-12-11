@@ -1,4 +1,4 @@
-from .config import TEST_MODEL_PATH, TEST_ROWS
+from .config import TEST_ROWS, BF_16_ENABLED
 from .preprocess import tokenize_and_align_labels
 from .training import compute_metrics
 from transformers import TrainingArguments, AutoModelForTokenClassification, AutoTokenizer, Trainer, DataCollatorForTokenClassification
@@ -8,7 +8,7 @@ import json
 test_trainer_args = TrainingArguments(
     output_dir="./tmp_eval",
     per_device_eval_batch_size=64,
-    bf16=True,
+    bf16=BF_16_ENABLED,
     dataloader_num_workers=0,
     report_to="none"
 )

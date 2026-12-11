@@ -19,7 +19,7 @@ training_args = TrainingArguments(
     # Batching & GPU performance
     per_device_train_batch_size=TRAINING_BATCH_SIZE,
     per_device_eval_batch_size=64,
-    bf16=True,
+    bf16=BF_16_ENABLED,
 
     # Evaluation & checkpointing
     eval_strategy="steps",
