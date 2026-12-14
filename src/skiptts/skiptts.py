@@ -8,6 +8,7 @@ import torch
 from transformers import AutoModelForTokenClassification, AutoTokenizer
 from kokoro import KPipeline
 import sounddevice as sd
+from .config import SKIP_TTS_MODEL_PATH
 
 @dataclass
 class ExtractedBlock:
@@ -138,27 +139,17 @@ class SpeechModel:
             sd.play(audio, samplerate=24000)
             sd.wait()
 
-def test_citation_model():
-    citationModel = CitationModel("./models/ettin-32m-1m-citations")
+def read_text(text, threshold = 0.8):
+    citationModel = CitationModel(SKIP_TTS_MODEL_PATH)
     speechModel = SpeechModel()
 
-    sample = [
-        "Smith et al. noted that the incidence of NIFTP ranges from 13.6% to 25% of PTC cases in Western countries [1]. However, in Asian countries, incidence of NIFTP is between 0% to 4.7% [3,4]. This large difference in incidence has not been explained. Incidence of NIFTP in tumors diagnosed as PTC has been previously reported [1-4, 6, 7], but those in the tumors diagnosed as FA have not been investigated.",
-        "When the current graph G (the memory) is modified, we perform an update step based on the message passing framework Gilmer et al. (2017) to update vertex representations. The graph propagation (update) step in DeepGG is kept equivalent to DGMG. Two propagation rounds ν rounds of gated recurrent units are used and vertex embeddings are updated as illustrated in (Li et al., 2018, figure 2).",
-        "We use a cross-entropy loss on f sκ and f c δ and minimize the joint negative log-likelihood with stochastic gradient descent. The learning rate is η = 0.0001, we use ν epochs = 8 number of epochs, ν rounds = 2 rounds of propagations and ν nv_max = 150 as a hard threshold for generating a maximum number of vertices and stopping the generative process.",
-        "lAA production in bacteria Nine out of ten bacteria (88%) in cultivars Kustaa, Kymppi and Hjan Pokko of the 1990 harvest were previously shown to produce lAA (Tuomi et al. 1994, 1995). Bacterial counts in the 1991 and 1992 harvests further support this assumption, since the counts in all samples were higher than the lowest ones found in the 1990 harvests (Fig. 1). As a consequence, bacterial lAA production would fall within the limits estimated for the crop of 1990.",
-        "The model reached an F1 score of 0.9682 (Arthur, 2026).",
-        "According to Teah's (2019) research, roughly 90% of international students in Malaysia are financially supported by their parents. Malaysia is an appealing destination for these students due to its lower cost of education and living expenses. According to Migin et al. (2015), Malaysia is one of the most affordable education and living expenditures compared to other study destination countries.",
-        "This research continues on from a number of research studies conducted by Murano (2005Murano ( , 2003Murano ( , 2002aMurano ( , 2002bMurano ( , 2001aMurano ( , 2001b) ) aiming to eventually solve the issues of effectiveness and user satisfaction of anthropomorphic feedback at the user interface. ",
-        "Preference optimization and off-policy guidance. DPO (Rafailov et al., 2023) gives the standard preference-optimization objective, while SWAG (Pei et al., 2024) adapts preference learning to storytelling. CrPO (Ismayilzada et al., 2025) studies preference optimization for creative writing and DivPO (Lanchantin et al., 2025) adds an explicit diversity objective. LUFFY (Yan et al., 2025) uses off-policy guidance for reasoning RL, while RePO (Li et al., 2025) reuses earlier policy outputs during optimization. G2RPO-A (Guo et al., 2025b) adds adaptive guidance inside group relative policy optimization, and BREAD (Zhang et al., 2025) branches from expert anchors to connect SFT and RL.",
-    ][4]
-    filtered = citationModel.filter_text(sample, threshold=0.6, print_probs=True)
+    filtered = citationModel.filter_text(text, threshold, print_probs=True)
     print("FILTERED: ", filtered)
     speechModel.read_text(filtered)
 
-def read_pdf(path_to_pdf: str):
+def read_pdf(path_to_pdf: str, threshold = 0.8):
     extractionModel = ExtractionModel()
-    citationModel = CitationModel("./models/ettin-32m-1m-citations")
+    citationModel = CitationModel(SKIP_TTS_MODEL_PATH)
     speechModel = SpeechModel()
 
     blocks = extractionModel.extract(path_to_pdf)
@@ -168,7 +159,7 @@ def read_pdf(path_to_pdf: str):
             break
 
         if block.kind == "text":
-            spoken_text = citationModel.filter_text(block.text)
+            spoken_text = citationModel.filter_text(block.text, threshold=threshold)
         else:
             spoken_text = block.text
 

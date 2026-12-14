@@ -7,7 +7,7 @@ load_dotenv()
 API_KEY = os.getenv("S2ORC_API_KEY") or "NotFound"
 HEADERS = {"x-api-key": API_KEY}
 RELEASE = "2026-10-27"
-DOWNLOAD_DIR = f"s2orc_shards-{RELEASE}"
+S2ORC_DOWNLOAD_DIR = f"s2orc_shards-{RELEASE}"
 
 def download_all_s2orc_shards():
     if (API_KEY == "NotFound"):
@@ -24,10 +24,10 @@ def download_all_s2orc_shards():
     num_files = len(files)
     print(f"Found {num_files} shards.")
     
-    os.makedirs(DOWNLOAD_DIR, exist_ok=True)
+    os.makedirs(S2ORC_DOWNLOAD_DIR, exist_ok=True)
     for i, shard_url in enumerate(files):
         file_name = f"s2orc_v2_shard_{i:03d}.gz"
-        file_path = os.path.join(DOWNLOAD_DIR, file_name)
+        file_path = os.path.join(S2ORC_DOWNLOAD_DIR, file_name)
         
         if os.path.exists(file_path):
             print(f"Skipping {file_name} - already downloaded.")

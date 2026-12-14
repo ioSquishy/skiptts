@@ -1,11 +1,13 @@
 from transformers import AutoTokenizer, DataCollatorForTokenClassification
-from .config import MODEL_CHECKPOINT
 
-tokenizer = AutoTokenizer.from_pretrained(MODEL_CHECKPOINT)
-data_collator = DataCollatorForTokenClassification(tokenizer=tokenizer)
 
-def tokenize_and_align_labels(examples, use_tokenizer=tokenizer):
-    tokenized_inputs = use_tokenizer(
+def get_tokenizer_and_collator(model_checkpoint: str):
+    tokenizer = AutoTokenizer.from_pretrained(model_checkpoint)
+    data_collator = DataCollatorForTokenClassification(tokenizer=tokenizer)
+    return (tokenizer, data_collator)
+
+def tokenize_and_align_labels(examples, tokenizer):
+    tokenized_inputs = tokenizer(
         examples["text"],
         truncation=True,
         max_length=512, # truncate examples over 512 tokens (rare with paragraph splitting)
