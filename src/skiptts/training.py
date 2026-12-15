@@ -59,7 +59,7 @@ def train_model(dataset: DatasetDict, num_train_rows: int, model_checkpoint: str
     tokenizer, data_collator = get_tokenizer_and_collator(model_checkpoint)
 
     train_subset = dataset["train"].shuffle(seed=42).select(range(num_train_rows))
-    val_subset   = dataset["validation"].shuffle(seed=42).select(range(10_000))
+    val_subset   = dataset["validation"].shuffle(seed=42).select(range(VALIDATION_ROWS))
 
 
     tokenized_train = train_subset.map(
@@ -92,8 +92,9 @@ def train_model(dataset: DatasetDict, num_train_rows: int, model_checkpoint: str
     )
 
     print(f"Training {get_model_name(model_checkpoint)} on {num_train_rows} rows.")
-    trainer.train()
+    result = trainer.train()
     trainer.save_model(f"./models/{output_dir_prefix}-citations")
+    trainer.save_metrics("train", result.metrics)
     print(f"Best F1: {trainer.state.best_metric:.4f} | Best Checkpoint: {trainer.state.best_model_checkpoint}")
 
 

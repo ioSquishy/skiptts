@@ -95,7 +95,7 @@ def skiptts_flow():
     text_or_pdf = questionary.select("Would you like to read an input text or PDF?", ["Text", "PDF"]).ask()
     threshold = -1
     while threshold < 0 or threshold > 1:
-        threshold = questionary.text("Enter probability threshold (0-1): ").ask()
+        threshold = (float)(questionary.text("Enter probability threshold (0-1): ").ask())
 
     if text_or_pdf == "Text":
         text = questionary.text("Enter text to read:").ask()
