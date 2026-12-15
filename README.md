@@ -15,7 +15,7 @@
 
 1. Download the development dependencies mentioned above.
 2. Download Python packages with UV: `uv sync`
-3. Adjust [config.py](./src/skiptts/config.py) to match your hardware capabilities.
+3. Adjust [config.py](./src/skiptts/config.py) to match your hardware capabilities and download preferences.
 4. Run program: `uv run skiptts`
 
 ### Google Colab Setup
@@ -51,8 +51,6 @@ USE_TF32 = False
 
 5. Open Terminal (in bottom left) and change directory into the repo `cd skiptts`. Run `uv run skiptts`.
 ![6](./colab-tutorial/6.jpg)
-
-
 
 ## Training a Model
 

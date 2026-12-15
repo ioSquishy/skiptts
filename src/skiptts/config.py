@@ -1,11 +1,11 @@
-LOAD_DATASET_LOCALLY = True
-LOAD_DATASET_ITERATIVELY = False
+LOAD_DATASET_LOCALLY = False
+LOAD_DATASET_ITERATIVELY = True
 ENABLE_FULL_DETERMINISM = True # attempts to enable determinism as much as possible
 
 # Hardware Optimization
 USE_BF16 = True # enable on compatible hardware
 USE_FP16 = False # enable on compatible hardware if BF16 is not compatible
-USE_TF32 = True # enable on compatible hardware
+USE_TF32 = False # enable on compatible hardware
 EVAL_BATCH_SIZE = 64 # try lowering if you run out of VRAM (multiples of 8)
 EVAL_ACCUMULATION_STEP_SIZE = 128 # try lowering if you run out of VRAM (multiples of 8)
 NUM_PROCESSES = 8 # set to number of cores your CPU has (or lower)
