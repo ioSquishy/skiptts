@@ -21,7 +21,7 @@ test_trainer_args = TrainingArguments(
 
 @torch.inference_mode()
 def test_models(dataset, num_test_rows: int, model_paths: list[str]):
-    test_subset = dataset["test"].shuffle(seed=42).select(range(num_test_rows))
+    test_subset = dataset["test"].select(range(num_test_rows))
     results = {}
 
     for model_path in model_paths:

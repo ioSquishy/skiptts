@@ -102,7 +102,7 @@ def flatten_paragraphs(paper):
 
 def create_hf_dataset(shard_paths=[]):
     if len(shard_paths) == 0:
-        shard_paths = glob.glob(f"{S2ORC_DOWNLOAD_DIR}/*.gz")
+        shard_paths = sorted(glob.glob(f"{S2ORC_DOWNLOAD_DIR}/*.gz"))
 
     # full dataset still has all paragraphs of a paper in an array in one row
     full_dataset = Dataset.from_generator(
@@ -128,8 +128,12 @@ def create_hf_dataset(shard_paths=[]):
         remove_columns=["para_texts", "para_masks"]
     )
 
-    final_dataset.save_to_disk(DATASET_NAME)
+    final_dataset["train"] = final_dataset["train"].shuffle(seed=42)
+    final_dataset["validation"] = final_dataset["validation"].shuffle(seed=42)
+    final_dataset["test"] = final_dataset["test"].shuffle(seed=42)
 
+    final_dataset.save_to_disk(DATASET_NAME)
+    
 def process_shards_jsonl(num_processes, shard_paths=[]):
     """Processes zipped shards using n processes.
     If shard_paths unspecified, processes all."""

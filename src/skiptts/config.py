@@ -1,4 +1,5 @@
 LOAD_DATASET_LOCALLY = True
+LOAD_DATASET_ITERATIVELY = False
 ENABLE_FULL_DETERMINISM = True # attempts to enable determinism as much as possible
 
 # Hardware Optimization

@@ -58,8 +58,8 @@ def train_model(dataset: DatasetDict, num_train_rows: int, model_checkpoint: str
     )
     tokenizer, data_collator = get_tokenizer_and_collator(model_checkpoint)
 
-    train_subset = dataset["train"].shuffle(seed=42).select(range(num_train_rows))
-    val_subset   = dataset["validation"].shuffle(seed=42).select(range(VALIDATION_ROWS))
+    train_subset = dataset["train"].select(range(num_train_rows))
+    val_subset   = dataset["validation"].select(range(VALIDATION_ROWS))
 
 
     tokenized_train = train_subset.map(
