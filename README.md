@@ -22,7 +22,11 @@
 Note that Google Colab will not allow you to hear the TTS output.
 
 1. Create a Google Colab Notebook
+
 2. Set Runtime Type to T4 GPU and Python 3.
+![1](./colab-tutorial/1.jpg)
+![2](./colab-tutorial/2.jpg)
+
 3. Create a code cell and paste/run this:
 ```
 !apt-get update
@@ -33,28 +37,42 @@ Note that Google Colab will not allow you to hear the TTS output.
 %cd skiptts
 !uv sync
 ```
+
+![3](./colab-tutorial/3.jpg)
+
 4. Go to Files -> [config.py](./src/skiptts/config.py) and change these following settings:
 ```python
 LOAD_DATASET_LOCALLY = False
 LOAD_DATASET_ITERATIVELY = True
 USE_TF32 = False
 ```
-5. Open Terminal (in bottom left)
-6. Change directory into the repo `cd skiptts`
-7. Run `uv run skiptts`
+![4](./colab-tutorial/4.jpg)
+![5](./colab-tutorial/5.jpg)
+
+5. Open Terminal (in bottom left) and change directory into the repo `cd skiptts`. Run `uv run skiptts`.
+![6](./colab-tutorial/6.jpg)
+
+
 
 ## Training a Model
 
 1. Select "Train a Model"
-2. Choose the model(s) to train.
-3. Choose the hyperparameters.
-4. Model will be saved to `./models` and checkpoints to `./checkpoints`.
+2. Follow the prompts to set hyperparameters and choose models to train.
+![7](./colab-tutorial/7.jpg)
+3. Model will be saved to `./models` and checkpoints to `./checkpoints`.
+
+## Downloading a Pre-Trained Model
+
+1. Run `hf download ioSquishy/citation-extractor --local-dir ./models/citation-extractor`.
+![7a](./colab-tutorial/7a.jpg)
 
 ## Testing a Model
 
 1. Select "Test a Model"
 2. Choose the model(s) to test.
 3. Evaluation metrics will be printed for each model at the end.
+
+![8](./colab-tutorial/8.jpg)
 
 ## SkipTTS Test Paragraphs
 Some curated snippets to test the model with:
