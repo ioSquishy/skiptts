@@ -123,16 +123,18 @@ def test_flow():
     test_models(dataset, num_rows, which_models)
 
 def skiptts_flow():
-    text_or_pdf = questionary.select("Would you like to read an input text or PDF?", ["Text", "PDF"]).ask()
+    text_or_pdf = questionary.select("Would you like to read an input text or PDF?", ["Text", "PDF (WIP)"]).ask()
+    models = glob.glob("./models/*/")
+    citation_model = questionary.select("Which model would you like to test?", models).ask()
     threshold = -1
     while threshold < 0 or threshold > 1:
         threshold = (float)(questionary.text("Enter probability threshold (0-1): ").ask())
 
     if text_or_pdf == "Text":
         text = questionary.text("Enter text to read:").ask()
-        read_text(text, threshold=threshold)
+        read_text(text, citation_model, threshold=threshold)
     else:
         path = questionary.path("Enter path to the PDF:").ask()
         if not path or os.path.isdir(path) == False:
             return
-        read_pdf(path, threshold=threshold)
+        read_pdf(path, citation_model, threshold=threshold)

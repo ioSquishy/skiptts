@@ -4,8 +4,8 @@
 - [espeak-ng](https://github.com/espeak-ng/espeak-ng/releases) for Kokoro TTS Engine
 
 ## Hardware Specs
-- GPU (preferred) or CPU that supports CUDA
-- Hardware supports BF16 or FP16 (Otherwise, you might run into OOM Issue with 12GB VRAM on expensive models.)
+- NVIDIA GPU that supports CUDA
+- Hardware that supports BF16 or FP16 (Otherwise, you might run into OOM Issue with 12GB VRAM on expensive models.)
 - 8-12GB VRAM (12GB needed for RoBERTa and SciBERT)
 - 140GB Storage to store full dataset locally (without S2ORC Downloaded. The original full S2ORC dataset is 300+ GB)
 
@@ -40,14 +40,14 @@ Note that Google Colab will not allow you to hear the TTS output.
 
 ![3](./colab-tutorial/3.jpg)
 
-4. Go to Files -> [config.py](./src/skiptts/config.py) and change these following settings:
+4. Go to Files -> [config.py](./src/skiptts/config.py) and ensure these following settings are set like this:
 ```python
 LOAD_DATASET_LOCALLY = False
 LOAD_DATASET_ITERATIVELY = True
+ENABLE_TTS = False
 USE_TF32 = False
 ```
 ![4](./colab-tutorial/4.jpg)
-![5](./colab-tutorial/5.jpg)
 
 5. Open Terminal (in bottom left) and change directory into the repo `cd skiptts`. Run `uv run skiptts`.
 ![6](./colab-tutorial/6.jpg)

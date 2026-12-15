@@ -8,7 +8,7 @@ import torch
 from transformers import AutoModelForTokenClassification, AutoTokenizer
 from kokoro import KPipeline
 import sounddevice as sd
-from .config import SKIP_TTS_MODEL_PATH
+from .config import ENABLE_TTS
 
 @dataclass
 class ExtractedBlock:
@@ -129,9 +129,13 @@ class CitationModel:
 
 class SpeechModel:
     def __init__(self):
+        if not ENABLE_TTS:
+            return
         self.pipeline = KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M')
 
     def read_text(self, text, voice='af_heart', print_subtitles=False):
+        if not ENABLE_TTS:
+            return
         generator = self.pipeline(text, voice)
         for i, (gs, ps, audio) in enumerate(generator):
             if print_subtitles:
@@ -139,17 +143,17 @@ class SpeechModel:
             sd.play(audio, samplerate=24000)
             sd.wait()
 
-def read_text(text, threshold = 0.8):
-    citationModel = CitationModel(SKIP_TTS_MODEL_PATH)
+def read_text(text, citation_model_path, threshold = 0.8):
+    citationModel = CitationModel(citation_model_path)
     speechModel = SpeechModel()
 
     filtered = citationModel.filter_text(text, threshold, print_probs=True)
     print("FILTERED: ", filtered)
     speechModel.read_text(filtered)
 
-def read_pdf(path_to_pdf: str, threshold = 0.8):
+def read_pdf(path_to_pdf: str, citation_model_path, threshold = 0.8):
     extractionModel = ExtractionModel()
-    citationModel = CitationModel(SKIP_TTS_MODEL_PATH)
+    citationModel = CitationModel(citation_model_path)
     speechModel = SpeechModel()
 
     blocks = extractionModel.extract(path_to_pdf)

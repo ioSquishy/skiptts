@@ -1,6 +1,7 @@
 LOAD_DATASET_LOCALLY = False
 LOAD_DATASET_ITERATIVELY = True
 ENABLE_FULL_DETERMINISM = True # attempts to enable determinism as much as possible
+ENABLE_TTS = False # whether to read text aloud or not ; needs to be False in Google Colab
 
 # Hardware Optimization
 USE_BF16 = True # enable on compatible hardware
@@ -27,8 +28,6 @@ BATCH_SIZE_OPTS = [8, 16, 32, 64, 128]
 
 # Testing Hyperparameters
 TEST_ROWS = [10_000, 20_000, 50_000, 100_000]
-
-SKIP_TTS_MODEL_PATH = "./models/ettin-encoder-17m-1024000-5e-05-32-citations"
 
 # Misc
 DEFAULT_LEARNING_RATE = 2e-5
